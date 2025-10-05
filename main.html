@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Calendar</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/babel-standalone@7.22.9/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div id="root"></div>
+  <script type="text/babel">
+    function EventCalendar() {
+      const [events, setEvents] = React.useState([]);
+      const [description, setDescription] = React.useState('');
+      const [date, setDate] = React.useState('');
+
+      const addEvent = () => {
+        if (description.trim() && date) {
+          setEvents([...events, { id: Date.now(), description, date }]);
+          setDescription('');
+          setDate('');
+        }
+      };
+
+      return (
+        <div className="w-full max-w-lg p-6 bg-white rounded-lg shadow-lg">
+          <h1 className="text-2xl font-bold mb-4 text-center">Event Calendar</h1>
+          <div className="mb-4">
+            <input
+              type="text"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Event Description"
+              className="w-full p-2 mb-2 border rounded-lg"
+            />
+            <input
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="w-full p-2 mb-2 border rounded-lg"
+            />
+            <button
+              onClick={addEvent}
+              className="w-full p-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+            >
+              Add Event
+            </button>
+          </div>
+          <ul className="max-h-64 overflow-y-auto">
+            {events.map(event => (
+              <li key={event.id} className="p-2 border-b">
+                <span className="font-semibold">{event.date}</span>: {event.description}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<EventCalendar />, document.getElementById('root'));
+  </script>
+</body>
+</html>
